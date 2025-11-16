@@ -1,0 +1,67 @@
+# Data Dictionary – Executive Compensation and Firm Performance
+
+This document provides definitions of all variables included in the dataset  
+(`execucomp_compustat_extract.csv`) used for the Business Analytics Project.
+
+---
+
+## 1. Compensation Variables (ExecuComp)
+
+| Variable        | Definition                                                                 | Unit            | Notes |
+|-----------------|----------------------------------------------------------------------------|-----------------|-------|
+| `salary`        | Base annual salary of CEO/Top Executive                                    | USD (millions)  | Inflation-adjusted to 2019 dollars |
+| `bonus`         | Annual cash bonus tied to performance targets                              | USD (millions)  | May vary significantly across years |
+| `stock_options` | Fair value of stock options granted in a given year                        | USD (millions)  | Black–Scholes valuation method |
+| `rsu`           | Value of Restricted Stock Units (RSUs) granted                             | USD (millions)  | Vesting periods typically 3–5 years |
+| `equity`        | Total equity-based compensation (stock options + RSUs)                     | USD (millions)  | Key long-term incentive variable |
+| `total_comp`    | Sum of salary, bonus, and equity components                                | USD (millions)  | Total annual executive compensation |
+
+---
+
+## 2. Firm Performance Variables (Compustat)
+
+| Variable         | Definition                                                 | Unit            | Notes |
+|------------------|------------------------------------------------------------|-----------------|-------|
+| `roe`            | Return on Equity = Net Income / Shareholder Equity         | %               | Profitability measure |
+| `eps`            | Earnings per Share (diluted)                               | USD             | Accounting-based performance |
+| `stock_return`   | Annual stock return                                        | %               | Market-based performance |
+| `revenue`        | Total firm revenue                                         | USD (millions)  | Nominal, inflation-adjusted |
+| `revenue_growth` | Year-on-year percentage change in revenue                  | %               | Short-term growth measure |
+
+---
+
+## 3. Control Variables
+
+| Variable       | Definition                                                             | Unit            | Notes |
+|----------------|------------------------------------------------------------------------|-----------------|-------|
+| `firm_size`    | Log of total assets                                                    | Log(USD)        | Controls for scale effects |
+| `leverage`     | Debt-to-equity ratio                                                   | Ratio           | Captures capital structure |
+| `ceo_tenure`   | CEO tenure at the firm                                                 | Years           | Controls for experience |
+| `industry`     | Industry classification (based on SIC/NAICS codes)                     | Categorical     | Includes tech, finance, manufacturing, energy |
+| `year`         | Fiscal year                                                            | Year (YYYY)     | Time fixed effects |
+
+---
+
+## 4. Panel Data Structure
+
+- **Entities (Firms):** 50 U.S. publicly traded firms  
+- **Time Horizon:** 10 years (2010–2019)  
+- **Observations:** 500 firm-year cases  
+
+---
+
+## 5. Notes on Preprocessing
+
+- All monetary values are **CPI-adjusted to 2019 USD**.  
+- Outliers trimmed at the 1st and 99th percentile (winsorisation).  
+- Firm size logged to normalise skewed distributions.  
+- Lagged variables created (e.g., `equity_lag1`, `equity_lag2`) for dynamic models.  
+- Industry dummies coded for sector-specific effects.  
+
+---
+
+## 6. Confidentiality
+
+This dataset is an **anonymised extract** of **ExecuComp** and **Compustat**.  
+It retains statistical properties of the original but removes firm identifiers.  
+Used solely for academic purposes within the **BUSI-1783 Business Analytics Project**.

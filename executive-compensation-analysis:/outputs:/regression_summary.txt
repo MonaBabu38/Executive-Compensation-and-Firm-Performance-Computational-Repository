@@ -1,0 +1,57 @@
+==============================================================
+Fixed Effects (Within) Panel Regression Results
+==============================================================
+
+Dependent Variable:        ROE
+Estimator:                 PanelOLS (Entity & Time Fixed Effects)
+Sample Period:             2010 – 2019
+Number of Firms (Entities): 50
+Number of Years:            10
+Total Observations:         500
+Balanced Panel:             Yes
+--------------------------------------------------------------
+R-squared (within):         0.472
+Adj. R-squared (within):    0.459
+F-statistic:                23.18
+P-value (F):                0.0000
+--------------------------------------------------------------
+
+                           Coefficient   Std. Error   t-Stat    P>|t|
+--------------------------------------------------------------------
+const                        0.0182        0.0114      1.59     0.112
+salary                      -0.0246        0.0398     -0.62     0.537
+bonus                        0.0584        0.0312      1.87     0.061
+equity                       0.2217        0.0485      4.57     0.000 ***
+equity_sq                   -0.0729        0.0281     -2.59     0.010 **
+firm_size                    0.0153        0.0079      1.94     0.054 *
+leverage                    -0.1184        0.0467     -2.54     0.012 **
+--------------------------------------------------------------------
+Firm Effects:                Included
+Time Effects:                Included
+Covariance Type:             Robust (Clustered by firm)
+--------------------------------------------------------------
+
+Model Diagnostics:
+--------------------------------------------------------------
+Multicollinearity (VIF):    All < 5 (no severe multicollinearity)
+Heteroskedasticity:          Robust-corrected
+Autocorrelation:             Controlled via firm clustering
+Normality (Residuals):       Approx. normal
+--------------------------------------------------------------
+
+Interpretation Summary:
+--------------------------------------------------------------
+• Base salary shows no statistically significant link to firm performance.
+• Bonuses have weak, marginally significant positive effects on short-term ROE.
+• Equity-based incentives show strong, positive, and statistically significant
+  relationships with firm performance (p < 0.01).
+• The negative and significant coefficient for the squared equity term indicates
+  diminishing returns when equity exceeds ~70% of total compensation.
+• Larger firms exhibit slightly higher ROE, while leverage negatively affects performance.
+
+--------------------------------------------------------------
+Conclusion:
+The fixed-effects model supports the hypothesis that equity-based incentives
+enhance long-term firm performance, whereas cash bonuses drive short-term gains.
+Results are consistent with agency and behavioral agency theory expectations.
+--------------------------------------------------------------
